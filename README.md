@@ -4,6 +4,8 @@ Lease Desk is a self-hosted tool for commercial property teams, built on ERPNext
 
 Enter leases by hand or extract terms for staff to review. Run Qwen locally with Ollama, or send contract text to a configured online AI service. Billing and PDF generation work without AI.
 
+One deployment also uses a separate WeChat extension to answer questions such as “When does this lease expire?” using lease records and archived contracts. That extension is not included in the download. [Contract Q&A and supported channels](optional/README.md#contract-qa)
+
 **当前应用版本 0.4.17.1** · [下载此版本](https://github.com/ominilin-cmyk/lease-desk/releases/tag/v0.4.17.1) · [版本记录](CHANGELOG.md) · [业务应用 MIT](LICENSE) · [取件插件 AGPLv3 与第三方许可](THIRD_PARTY.md)
 
 <a id="install-with-ai"></a>
@@ -47,6 +49,12 @@ Give me the local URL, sign-in steps and a summary. Keep passwords and business 
 1. **按合同核费。** 在项目内录入两项费用，核对免租的月份和适用项目。整个租期已核清时，提交全租期应付计划。如果只核清这一季，提交这一个批次的单期收费核定。
 2. **在本机出单。** 在按月出单页选商户，按费用期开始的 **4 月** 找到整个季度。核对减免后的租金、物业费和付款期限，生成中文 PDF。同一有效批次再打开时，拿到的是已经归档的那张单。[从建项目到出第一张单](#first-notice)
 3. **在聊天里领回原单。** 到可领取日，在授权的 QQ 或微信会话发送 `收费单 YYYY-04`（将 YYYY 换成实际年份）。从回复中复制完整单号，再发 `收费单 完整单号`，即可领回归档的 PDF。管理员需要先在 AstrBot 安装随仓提供的取件插件，绑定项目并指定允许取件的私聊或群。QQ 需要配置官方机器人，微信还需另行提供适配器和文件传输组件。[机器人接入与试领](optional/README.md#astrbot) · [取件插件源码](optional/astrbot_plugin_mall_notices/)
+
+## 在聊天里问合同条款
+
+运营人员在外面接到商户电话，可以在已接入问答扩展的授权微信里直接问：“示例商户的合同什么时候到期？”也可以问履约保证金、水电费或指定期间的租金。匹配到多份合同时，先按编号选合同。答复会按可用资料标明合同台账、条款或原文页码，方便回去核对。
+
+这条微信问答路径使用运营部署另配的业务资料插件。当前公开版随附的 AstrBot 插件支持 **QQ 和微信查找、领取收费单**；安装它不会启用条款问答。公开版也未提供 QQ 合同问答入口。[问法、资料来源与接入范围](optional/README.md#contract-qa)
 
 ## 合同录入可以选本地或在线模型
 
