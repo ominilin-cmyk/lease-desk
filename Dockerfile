@@ -8,6 +8,11 @@ COPY deploy/notice-fonts.conf /etc/fonts/conf.d/65-commercial-notice.conf
 RUN fc-cache -f && fc-match '宋体:lang=zh-cn' | grep -q 'Noto Serif CJK SC' && soffice --version
 
 FROM pdf-runtime
+# Frappe uses GnuPG for sites that enable encrypted backups.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends gpg-agent \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
 USER frappe
 WORKDIR /home/frappe/frappe-bench
 COPY --chown=frappe:frappe mall_ops/pyproject.toml apps/mall_ops/pyproject.toml
