@@ -1,0 +1,188 @@
+{
+ "doctype": "DocType",
+ "name": "Mall Charge Rule",
+ "module": "Mall Operations",
+ "custom": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "basic",
+  "charge_label",
+  "charge_type",
+  "effective_from",
+  "effective_to",
+  "price_right",
+  "pricing_basis",
+  "rate",
+  "explicit_zero",
+  "partial_daily_rate",
+  "charge_area",
+  "period_section",
+  "period_mode",
+  "period_day",
+  "proration",
+  "proration_right",
+  "tax_basis",
+  "tax_rate",
+  "tax_note",
+  "source",
+  "clause_ref",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "basic",
+   "label": "费用及价格阶段",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "charge_label",
+   "label": "费用名称",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "例如租金、物业费。同一费用调价时新增一行，名称保持一致。"
+  },
+  {
+   "fieldname": "charge_type",
+   "label": "费用类别",
+   "fieldtype": "Select",
+   "options": "租金\n物业费\n推广费\n其他固定费用",
+   "reqd": 1
+  },
+  {
+   "fieldname": "effective_from",
+   "label": "收费开始日（含）",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "effective_to",
+   "label": "收费结束日（含）",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "price_right",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pricing_basis",
+   "label": "计价方式",
+   "fieldtype": "Select",
+   "options": "固定月额\n元/平方米/月\n元/平方米/日",
+   "reqd": 1,
+   "default": "固定月额"
+  },
+  {
+   "fieldname": "rate",
+   "label": "月额／单位价格",
+   "fieldtype": "Currency",
+   "precision": "6",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "explicit_zero",
+   "label": "原文明列零租金／零费率",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "partial_daily_rate",
+   "label": "不足月日单价（元/平方米/日）",
+   "fieldtype": "Currency",
+   "precision": "6",
+   "depends_on": "eval:doc.pricing_basis === '固定月额' && doc.proration === '实际天数乘日单价'"
+  },
+  {
+   "fieldname": "charge_area",
+   "label": "本费用计费面积（㎡）",
+   "fieldtype": "Float",
+   "precision": "4",
+   "depends_on": "eval:doc.pricing_basis !== '固定月额' || doc.partial_daily_rate > 0",
+   "mandatory_depends_on": "eval:doc.pricing_basis !== '固定月额' || doc.partial_daily_rate > 0"
+  },
+  {
+   "fieldname": "period_section",
+   "label": "计费期间与不足期折算",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "period_mode",
+   "label": "费用期间",
+   "fieldtype": "Select",
+   "options": "自然月\n合同锚定月",
+   "default": "自然月",
+   "reqd": 1
+  },
+  {
+   "fieldname": "period_day",
+   "label": "每期开始日（1～31）",
+   "fieldtype": "Int",
+   "depends_on": "eval:doc.period_mode === '合同锚定月'",
+   "description": "例如15代表每月15日至次月14日；不足天数月份需在条款说明中确认。"
+  },
+  {
+   "fieldname": "proration",
+   "label": "不足期折算口径",
+   "fieldtype": "Select",
+   "options": "当月实际天数\n固定30天\n完整计费周期实际天数\n实际天数乘日单价\n足月按月额，不足月待核对\n按条款人工确认",
+   "reqd": 1
+  },
+  {
+   "fieldname": "proration_right",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tax_basis",
+   "label": "价格税费口径",
+   "fieldtype": "Select",
+   "options": "含税\n未税\n待确认",
+   "default": "待确认",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tax_rate",
+   "label": "未税价格另计税率（%）",
+   "fieldtype": "Percent",
+   "depends_on": "eval:doc.tax_basis === '未税'",
+   "description": "仅未税报价生成应付计划时使用，须按合同明确税率；含税价不再另加税。"
+  },
+  {
+   "fieldname": "tax_note",
+   "label": "税费／取整说明",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "source",
+   "label": "合同依据",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "clause_ref",
+   "label": "条款号／页码",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "notes",
+   "label": "价格、调价及计算说明",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "permissions": [],
+ "actions": [],
+ "links": [],
+ "states": [],
+ "track_changes": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "istable": 1,
+ "editable_grid": 1
+}

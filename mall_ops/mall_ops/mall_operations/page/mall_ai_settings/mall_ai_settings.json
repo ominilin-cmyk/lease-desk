@@ -1,0 +1,19 @@
+{
+ "doctype": "Page",
+ "module": "Mall Operations",
+ "name": "mall-ai-settings",
+ "page_name": "mall-ai-settings",
+ "title": "AI 模型设置",
+ "standard": "Yes",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "商场合同管理员"
+  },
+  {
+   "role": "商场合同录入"
+  }
+ ]
+}

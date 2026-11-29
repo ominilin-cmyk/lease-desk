@@ -1,0 +1,27 @@
+.mall-project-home {
+    max-width: 72rem;
+    margin: 1.5rem auto;
+    padding: 0 clamp(.5rem, 2vw, 2rem);
+}
+.mall-project-home h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 2rem; }
+.mall-project-sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1.25rem;
+}
+.mall-project-section {
+    border-top: 2px solid var(--text-muted);
+    padding-top: 1rem;
+}
+.mall-project-section h2 { font-size: 1.1rem; margin-bottom: .75rem; }
+.mall-project-links a {
+    display: block;
+    padding: .8rem .15rem;
+    border-bottom: 1px solid var(--border-color);
+    text-decoration: none;
+    color: var(--text-color);
+}
+.mall-project-links a:hover, .mall-project-links a:focus-visible {
+    color: var(--primary);
+    text-decoration: underline;
+}

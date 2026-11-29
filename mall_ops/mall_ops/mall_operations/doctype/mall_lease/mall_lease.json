@@ -1,0 +1,487 @@
+{
+ "doctype": "DocType",
+ "name": "Mall Lease",
+ "module": "Mall Operations",
+ "custom": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "basic_tab",
+  "identity",
+  "commercial_project",
+  "contract_no",
+  "active_contract_no",
+  "merchant",
+  "merchant_name",
+  "brand_name",
+  "identity_right",
+  "company",
+  "currency",
+  "signed_on",
+  "signed_evidence",
+  "confirmation_status",
+  "term",
+  "lease_start",
+  "lease_end",
+  "events_right",
+  "handover_date",
+  "opening_date",
+  "units_section",
+  "units",
+  "total_area",
+  "deposit_amount",
+  "notice_sample_tab",
+  "preferred_notice_template",
+  "notice_sample",
+  "notice_issuer",
+  "notice_payee",
+  "notice_bank",
+  "notice_account",
+  "collection_source",
+  "charges_tab",
+  "charge_rules",
+  "other_fee_notes",
+  "concessions_tab",
+  "concessions",
+  "payment_tab",
+  "payment_rules",
+  "recipient_section",
+  "recipient_user",
+  "delivery_channel",
+  "recipient_email",
+  "word_template",
+  "files_tab",
+  "files_section",
+  "contract_file",
+  "attachments",
+  "check_section",
+  "import_source",
+  "import_review",
+  "rule_check",
+  "terms_confirmed",
+  "confirmed_by",
+  "confirmed_at",
+  "amended_from",
+  "revision_basis_file",
+  "revision_note"
+ ],
+ "fields": [
+  {
+   "fieldname": "basic_tab",
+   "label": "合同基本信息",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "identity",
+   "label": "合同与商户",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "commercial_project",
+   "label": "商业项目",
+   "fieldtype": "Link",
+   "options": "Mall Commercial Project",
+   "reqd": 1,
+   "set_only_once": 1,
+   "search_index": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "contract_no",
+   "label": "合同原编号",
+   "fieldtype": "Data",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "active_contract_no",
+   "label": "项目内有效合同编号",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "merchant",
+   "label": "签约商户",
+   "fieldtype": "Link",
+   "options": "Mall Merchant",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "merchant_name",
+   "label": "签约主体名称",
+   "fieldtype": "Data",
+   "fetch_from": "merchant.merchant_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "brand_name",
+   "label": "品牌／门店名称",
+   "fieldtype": "Data",
+   "fetch_from": "merchant.brand_name",
+   "in_list_view": 1,
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "identity_right",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "label": "所属 ERP 公司账套",
+   "fieldtype": "Link",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "currency",
+   "label": "合同币种",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "default": "CNY",
+   "reqd": 1
+  },
+  {
+   "fieldname": "signed_on",
+   "label": "签约日期",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "confirmation_status",
+   "label": "确认状态",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "default": "草稿",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "term",
+   "label": "租期与实际事件",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "lease_start",
+   "label": "租期开始日（含）",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "lease_end",
+   "label": "租期结束日（含）",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "events_right",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "handover_date",
+   "label": "实际交付日",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "opening_date",
+   "label": "实际开业日",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "units_section",
+   "label": "租赁铺位",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "units",
+   "label": "铺位与合同计租面积",
+   "fieldtype": "Table",
+   "options": "Mall Lease Unit",
+   "reqd": 1
+  },
+  {
+   "fieldname": "total_area",
+   "label": "计租面积合计（㎡）",
+   "fieldtype": "Float",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "deposit_amount",
+   "label": "约定押金",
+   "fieldtype": "Currency",
+   "options": "currency",
+   "description": "仅记录约定金额，不自动计入租金或登记收款。"
+  },
+  {
+   "fieldname": "notice_sample_tab",
+   "label": "收费单样品",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "preferred_notice_template",
+   "label": "历史合同默认模板",
+   "fieldtype": "Link",
+   "options": "Mall Notice Template",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "notice_sample",
+   "label": "上传收费单样品（付款通知书样本）",
+   "fieldtype": "Attach",
+   "allow_on_submit": 1,
+   "description": "可上传已有的 Word、Excel、PDF 或照片，供核对收费单版式。"
+  },
+  {
+   "fieldname": "charges_tab",
+   "label": "收费标准",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "charge_rules",
+   "label": "收费项目及价格阶段",
+   "fieldtype": "Table",
+   "options": "Mall Charge Rule",
+   "reqd": 1,
+   "description": "每项费用一行；阶梯租金按生效时间分行录入，费用名称相同，日期不能重叠。"
+  },
+  {
+   "fieldname": "other_fee_notes",
+   "label": "一次性费用及其他待核对条款",
+   "fieldtype": "Long Text"
+  },
+  {
+   "fieldname": "concessions_tab",
+   "label": "免租与减免",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "concessions",
+   "label": "免租与减免明细",
+   "fieldtype": "Table",
+   "options": "Mall Concession Rule",
+   "description": "没有减免可留空。多段或每年免租逐段录入，保存后显示实际减免日期。"
+  },
+  {
+   "fieldname": "payment_tab",
+   "label": "交租与交付",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "payment_rules",
+   "label": "各费用的付款与通知规则",
+   "fieldtype": "Table",
+   "options": "Mall Payment Rule"
+  },
+  {
+   "fieldname": "recipient_section",
+   "label": "Word单据接收安排",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "recipient_user",
+   "label": "内部接收用户",
+   "fieldtype": "Link",
+   "options": "User"
+  },
+  {
+   "fieldname": "delivery_channel",
+   "label": "交付渠道",
+   "fieldtype": "Select",
+   "options": "系统内领取\n邮件附件",
+   "default": "系统内领取"
+  },
+  {
+   "fieldname": "recipient_email",
+   "label": "邮件接收地址",
+   "fieldtype": "Data",
+   "options": "Email",
+   "depends_on": "eval:doc.delivery_channel === '邮件附件'"
+  },
+  {
+   "fieldname": "word_template",
+   "label": "历史合同附带模板",
+   "fieldtype": "Attach",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "files_tab",
+   "label": "原件与核对",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "files_section",
+   "label": "合同原件及附件",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "contract_file",
+   "label": "签署合同原件",
+   "fieldtype": "Attach",
+   "description": "建议私有附件；确认提交前必填。支持PDF、Word及扫描图片。"
+  },
+  {
+   "fieldname": "attachments",
+   "label": "补充协议及其他附件",
+   "fieldtype": "Table",
+   "options": "Mall Lease Attachment",
+   "allow_on_submit": 1,
+   "description": "上传补充协议、告知书、确认函的私有PDF后，打开“核对文件变更”查看原文和各期应付差异，确认后按文件执行。"
+  },
+  {
+   "fieldname": "check_section",
+   "label": "规则核对",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "import_source",
+   "label": "PDF识别来源",
+   "fieldtype": "Link",
+   "options": "Mall Contract Import",
+   "read_only": 1
+  },
+  {
+   "fieldname": "import_review",
+   "label": "识别核对提示",
+   "fieldtype": "Long Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rule_check",
+   "label": "保存后的校验说明",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "terms_confirmed",
+   "label": "已核对合同原文、收费标准、减免与交租规则",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "confirmed_by",
+   "label": "确认人",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "confirmed_at",
+   "label": "确认时间",
+   "fieldtype": "Datetime",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "label": "修订来源",
+   "fieldtype": "Link",
+   "options": "Mall Lease",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "revision_basis_file",
+   "label": "本次修订依据文件",
+   "fieldtype": "Attach",
+   "no_copy": 1,
+   "depends_on": "eval:!!doc.amended_from",
+   "description": "变更已确认的合同日期、金额或计费条款时，上传补充协议、告知书或确认函，可选择已有附件。"
+  },
+  {
+   "fieldname": "revision_note",
+   "label": "修订／特殊约定说明",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "signed_evidence",
+   "label": "签章核对依据（文件及页码）",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "notice_issuer",
+   "label": "出具单位",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "notice_payee",
+   "label": "收款户名",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "notice_bank",
+   "label": "开户银行",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "notice_account",
+   "label": "收款账号",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "collection_source",
+   "label": "收款信息依据（文件及页码）",
+   "fieldtype": "Data"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "delete": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "商场合同管理员",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "delete": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "商场合同录入",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0
+  }
+ ],
+ "actions": [],
+ "links": [],
+ "states": [],
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "autoname": "MLS-.YYYY.-.#####",
+ "is_submittable": 1,
+ "title_field": "contract_no",
+ "show_title_field_in_link": 1,
+ "search_fields": "contract_no,merchant_name,brand_name",
+ "allow_import": 1
+}

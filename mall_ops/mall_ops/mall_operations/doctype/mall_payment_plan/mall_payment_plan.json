@@ -1,0 +1,364 @@
+{
+ "doctype": "DocType",
+ "name": "Mall Payment Plan",
+ "module": "Mall Operations",
+ "custom": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "overview",
+  "identity",
+  "commercial_project",
+  "lease",
+  "contract_no",
+  "merchant",
+  "merchant_name",
+  "company",
+  "identity_right",
+  "currency",
+  "lease_start",
+  "lease_end",
+  "plan_status",
+  "active_lease",
+  "totals",
+  "total_base",
+  "total_discount",
+  "totals_right",
+  "total_tax",
+  "total_payable",
+  "row_count",
+  "policy_section",
+  "policy",
+  "warnings",
+  "schedule_tab",
+  "schedule_preview",
+  "schedule",
+  "details_tab",
+  "details_help",
+  "calculation_details",
+  "review_tab",
+  "calculation_reviewed",
+  "review_note",
+  "reviewed_by",
+  "reviewed_at",
+  "engine_version",
+  "source_hash",
+  "options_json",
+  "source_snapshot"
+ ],
+ "fields": [
+  {
+   "fieldname": "overview",
+   "label": "计划总览",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "identity",
+   "label": "来源合同",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "commercial_project",
+   "label": "商业项目",
+   "fieldtype": "Link",
+   "options": "Mall Commercial Project",
+   "reqd": 1,
+   "set_only_once": 1,
+   "search_index": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "lease",
+   "label": "已确认合同",
+   "fieldtype": "Link",
+   "options": "Mall Lease",
+   "reqd": 1,
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "contract_no",
+   "label": "合同原编号",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "merchant",
+   "label": "商户",
+   "fieldtype": "Link",
+   "options": "Mall Merchant",
+   "read_only": 1
+  },
+  {
+   "fieldname": "merchant_name",
+   "label": "商户全称",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "出租／收款公司",
+   "fieldtype": "Link",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "identity_right",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "currency",
+   "label": "币种",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lease_start",
+   "label": "租期开始日",
+   "fieldtype": "Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lease_end",
+   "label": "租期结束日",
+   "fieldtype": "Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "plan_status",
+   "label": "计划状态",
+   "fieldtype": "Select",
+   "options": "待核对\n已核对\n已取消\n已失效",
+   "default": "待核对",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "active_lease",
+   "label": "有效计划唯一索引",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "read_only": 1,
+   "unique": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "totals",
+   "label": "全租期汇总",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "total_base",
+   "label": "约定价格原额合计",
+   "fieldtype": "Currency",
+   "options": "currency",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_discount",
+   "label": "减免合计",
+   "fieldtype": "Currency",
+   "options": "currency",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "totals_right",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_tax",
+   "label": "另计税额合计",
+   "fieldtype": "Currency",
+   "options": "currency",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_payable",
+   "label": "应付合计",
+   "fieldtype": "Currency",
+   "options": "currency",
+   "precision": "2",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "row_count",
+   "label": "付款期次数",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "policy_section",
+   "label": "计算口径与核对提示",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "policy",
+   "label": "计算与取整口径",
+   "fieldtype": "Long Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "warnings",
+   "label": "需核对事项",
+   "fieldtype": "Long Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "schedule_tab",
+   "label": "全租期应付明细",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "schedule_preview",
+   "label": "应付计划核对表",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "schedule",
+   "label": "各费用付款计划",
+   "fieldtype": "Table",
+   "options": "Mall Payable Row",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "details_tab",
+   "label": "分段计算依据",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "details_help",
+   "label": "说明",
+   "fieldtype": "HTML",
+   "options": "<p>分段按计费月、价格阶段、减免边界和付款周期拆分。展示8位小数；正式金额以付款计划中按期汇总后取到分的金额为准。</p>"
+  },
+  {
+   "fieldname": "calculation_details",
+   "label": "分段明细",
+   "fieldtype": "Table",
+   "options": "Mall Calculation Detail",
+   "read_only": 1
+  },
+  {
+   "fieldname": "review_tab",
+   "label": "核对与版本",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "calculation_reviewed",
+   "label": "已核对全租期金额、减免、税费、付款日期和计算口径",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "review_note",
+   "label": "核对说明",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "reviewed_by",
+   "label": "核对人",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "reviewed_at",
+   "label": "核对时间",
+   "fieldtype": "Datetime",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "engine_version",
+   "label": "计算引擎版本",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_hash",
+   "label": "合同规则指纹",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "options_json",
+   "label": "本次计算选项",
+   "fieldtype": "Code",
+   "options": "JSON",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_snapshot",
+   "label": "生成时的合同规则快照",
+   "fieldtype": "Code",
+   "options": "JSON",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "delete": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 0
+  },
+  {
+   "role": "商场合同管理员",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "delete": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 0
+  },
+  {
+   "role": "商场合同录入",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "amend": 0
+  }
+ ],
+ "actions": [],
+ "links": [],
+ "states": [],
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "autoname": "MPP-.YYYY.-.#####",
+ "is_submittable": 1,
+ "title_field": "contract_no",
+ "search_fields": "contract_no,merchant_name,lease",
+ "allow_import": 0
+}

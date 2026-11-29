@@ -1,0 +1,19 @@
+{
+ "doctype": "Page",
+ "module": "Mall Operations",
+ "name": "mall-monthly-notices",
+ "page_name": "mall-monthly-notices",
+ "title": "按月生成收费通知单",
+ "standard": "Yes",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "商场合同管理员"
+  },
+  {
+   "role": "商场合同录入"
+  }
+ ]
+}

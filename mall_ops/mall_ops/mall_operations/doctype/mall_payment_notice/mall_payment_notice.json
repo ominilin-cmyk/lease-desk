@@ -1,0 +1,299 @@
+{
+ "doctype": "DocType",
+ "name": "Mall Payment Notice",
+ "module": "Mall Operations",
+ "custom": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "plan",
+  "commercial_project",
+  "assessment",
+  "lease",
+  "contract_no",
+  "merchant_name",
+  "notice_status",
+  "issue_date",
+  "due_date",
+  "eligible_from",
+  "due_terms",
+  "notice_date",
+  "delivery_time",
+  "currency",
+  "total_payable",
+  "pdf_file",
+  "word_file",
+  "audit",
+  "used_template",
+  "template_label",
+  "template_digest",
+  "format_version",
+  "pdf_hash",
+  "file_hash",
+  "generated_by",
+  "generated_at",
+  "invalidated_reason",
+  "source_payload",
+  "request_hash",
+  "group_key",
+  "active_key"
+ ],
+ "fields": [
+  {
+   "fieldname": "commercial_project",
+   "label": "商业项目",
+   "fieldtype": "Link",
+   "options": "Mall Commercial Project",
+   "reqd": 1,
+   "set_only_once": 1,
+   "search_index": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "assessment",
+   "label": "单期核定依据",
+   "fieldtype": "Link",
+   "options": "Mall Monthly Assessment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "plan",
+   "label": "来源已核对计划",
+   "fieldtype": "Link",
+   "options": "Mall Payment Plan",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "lease",
+   "label": "来源合同",
+   "fieldtype": "Link",
+   "options": "Mall Lease",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contract_no",
+   "label": "合同编号",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "merchant_name",
+   "label": "商户全称",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "notice_status",
+   "label": "通知书状态",
+   "fieldtype": "Select",
+   "options": "待格式确认\n已出具\n已作废\n已失效",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "issue_date",
+   "label": "出具日期",
+   "fieldtype": "Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "due_date",
+   "label": "付款截止日",
+   "fieldtype": "Date",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "due_terms",
+   "label": "按事件起算的付款期限",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notice_date",
+   "label": "计划通知日（未启用交付）",
+   "fieldtype": "Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "delivery_time",
+   "label": "计划通知时刻（未启用交付）",
+   "fieldtype": "Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "currency",
+   "label": "币种",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_payable",
+   "label": "本次应付金额",
+   "fieldtype": "Currency",
+   "options": "currency",
+   "precision": "2",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "pdf_file",
+   "label": "收费单 PDF",
+   "fieldtype": "Attach",
+   "read_only": 1
+  },
+  {
+   "fieldname": "word_file",
+   "label": "历史 Word 附件",
+   "fieldtype": "Attach",
+   "read_only": 1
+  },
+  {
+   "fieldname": "audit",
+   "label": "来源与文件留痕",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "used_template",
+   "label": "所用模板",
+   "fieldtype": "Link",
+   "options": "Mall Notice Template",
+   "read_only": 1
+  },
+  {
+   "fieldname": "template_label",
+   "label": "出单时模板及版本",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "template_digest",
+   "label": "出单时模板文件摘要",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "format_version",
+   "label": "格式版本",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pdf_hash",
+   "label": "PDF 文件 SHA-256",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "file_hash",
+   "label": "历史 Word 文件 SHA-256",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "generated_by",
+   "label": "生成人",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "generated_at",
+   "label": "生成时间",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "invalidated_reason",
+   "label": "作废／失效原因",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_payload",
+   "label": "生成内容快照",
+   "fieldtype": "Code",
+   "options": "JSON",
+   "read_only": 1
+  },
+  {
+   "fieldname": "request_hash",
+   "label": "生成输入指纹",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "group_key",
+   "label": "通知分组标识",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "active_key",
+   "label": "有效通知唯一索引",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "hidden": 1,
+   "unique": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "eligible_from",
+   "label": "最早可送达日期",
+   "fieldtype": "Date",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "delete": 0,
+   "share": 1
+  },
+  {
+   "role": "商场合同管理员",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "delete": 0,
+   "share": 1
+  },
+  {
+   "role": "商场合同录入",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "delete": 0
+  }
+ ],
+ "actions": [],
+ "links": [],
+ "states": [],
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "autoname": "MPN-.YYYY.-.#####",
+ "allow_import": 0,
+ "search_fields": ""
+}

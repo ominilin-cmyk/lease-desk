@@ -1,0 +1,16 @@
+**
+!Dockerfile
+!deploy/
+!deploy/notice-fonts.conf
+!mall_ops/
+!mall_ops/pyproject.toml
+!mall_ops/mall_ops/
+!mall_ops/mall_ops/**/
+!mall_ops/mall_ops/**/*.py
+!mall_ops/mall_ops/**/*.json
+!mall_ops/mall_ops/**/*.js
+!mall_ops/mall_ops/**/*.css
+!mall_ops/mall_ops/**/*.svg
+!mall_ops/mall_ops/**/*.csv
+!mall_ops/mall_ops/**/*.txt
+**/__pycache__/

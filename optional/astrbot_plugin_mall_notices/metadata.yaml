@@ -1,0 +1,5 @@
+name: astrbot_plugin_mall_notices
+display_name: 商场收费通知单
+desc: 从 ERP 按收费月查询已出具的单据，回传到授权的当前私聊或群聊。
+author: 商业运营
+version: 1.2.0

@@ -1,0 +1,196 @@
+{
+ "doctype": "DocType",
+ "name": "Mall Concession Rule",
+ "module": "Mall Operations",
+ "custom": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "fee_section",
+  "charge_label",
+  "reduction_type",
+  "reduction_percent",
+  "reduction_amount",
+  "amount_basis",
+  "dates",
+  "start_basis",
+  "condition_operator",
+  "condition_threshold",
+  "start_date",
+  "end_date",
+  "duration_right",
+  "duration",
+  "duration_unit",
+  "include_event_day",
+  "resolved",
+  "resolved_from",
+  "resolved_to",
+  "resolution_status",
+  "evidence",
+  "clause_ref",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "fee_section",
+   "label": "适用费用与减免方式",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "charge_label",
+   "label": "适用费用名称",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "必须与收费标准中的费用名称一致。免租金不等于免物业费。"
+  },
+  {
+   "fieldname": "reduction_type",
+   "label": "减免方式",
+   "fieldtype": "Select",
+   "options": "全免\n按比例减免\n定额减免",
+   "default": "全免",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "reduction_percent",
+   "label": "减免比例（%）",
+   "fieldtype": "Percent",
+   "depends_on": "eval:doc.reduction_type === '按比例减免'",
+   "description": "填50表示减免一半；不是按原价50%之外再折扣。"
+  },
+  {
+   "fieldname": "reduction_amount",
+   "label": "减免金额",
+   "fieldtype": "Currency",
+   "depends_on": "eval:doc.reduction_type === '定额减免'"
+  },
+  {
+   "fieldname": "amount_basis",
+   "label": "定额金额口径",
+   "fieldtype": "Select",
+   "options": "\n每收费期\n整个减免区间合计",
+   "depends_on": "eval:doc.reduction_type === '定额减免'"
+  },
+  {
+   "fieldname": "dates",
+   "label": "减免区间",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "start_basis",
+   "label": "起算依据",
+   "fieldtype": "Select",
+   "options": "固定日期\n实际交付日\n实际开业日\n租期开始日\n当期项目开业率",
+   "default": "固定日期",
+   "reqd": 1
+  },
+  {
+   "fieldname": "condition_operator",
+   "label": "开业率比较",
+   "fieldtype": "Select",
+   "options": "\n<\n≤",
+   "depends_on": "eval:doc.start_basis === '当期项目开业率'"
+  },
+  {
+   "fieldname": "condition_threshold",
+   "label": "当期项目开业率阈值（%）",
+   "fieldtype": "Percent",
+   "depends_on": "eval:doc.start_basis === '当期项目开业率'"
+  },
+  {
+   "fieldname": "start_date",
+   "label": "开始日期（含）",
+   "fieldtype": "Date",
+   "depends_on": "eval:doc.start_basis === '固定日期'"
+  },
+  {
+   "fieldname": "end_date",
+   "label": "结束日期（含）",
+   "fieldtype": "Date",
+   "depends_on": "eval:doc.start_basis === '固定日期'"
+  },
+  {
+   "fieldname": "duration_right",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "duration",
+   "label": "减免时长",
+   "fieldtype": "Int",
+   "depends_on": "eval:doc.start_basis !== '固定日期' && doc.start_basis !== '当期项目开业率'"
+  },
+  {
+   "fieldname": "duration_unit",
+   "label": "时长单位",
+   "fieldtype": "Select",
+   "options": "天\n日历月",
+   "default": "天",
+   "depends_on": "eval:doc.start_basis !== '固定日期' && doc.start_basis !== '当期项目开业率'"
+  },
+  {
+   "fieldname": "include_event_day",
+   "label": "起算事件当天计入",
+   "fieldtype": "Check",
+   "default": "1",
+   "depends_on": "eval:doc.start_basis !== '固定日期' && doc.start_basis !== '当期项目开业率'"
+  },
+  {
+   "fieldname": "resolved",
+   "label": "保存后计算的日期",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "resolved_from",
+   "label": "实际减免开始日",
+   "fieldtype": "Date",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "resolved_to",
+   "label": "实际减免结束日",
+   "fieldtype": "Date",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "resolution_status",
+   "label": "日期确认状态",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "evidence",
+   "label": "依据与特殊约定",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "clause_ref",
+   "label": "条款号／页码",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "notes",
+   "label": "减免说明",
+   "fieldtype": "Small Text",
+   "description": "所有区间按含首尾日显示。日历月按起点加月后减一天，月末按目标月末回落；与合同不一致时请改用固定日期。每年减免请逐年录入明确区间。"
+  }
+ ],
+ "permissions": [],
+ "actions": [],
+ "links": [],
+ "states": [],
+ "track_changes": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "istable": 1,
+ "editable_grid": 1
+}

@@ -1,0 +1,13 @@
+{
+ "doctype": "Page",
+ "module": "Mall Operations",
+ "name": "mall-project-select",
+ "page_name": "mall-project-select",
+ "title": "选择商业项目",
+ "standard": "Yes",
+ "roles": [
+  {"role": "System Manager"},
+  {"role": "商场合同管理员"},
+  {"role": "商场合同录入"}
+ ]
+}

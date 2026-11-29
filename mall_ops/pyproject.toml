@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mall_ops"
+version = "0.4.17.1"
+description = "商场合同录入与租赁规则管理"
+requires-python = ">=3.10"
+license = "MIT"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mall_ops*"]
+
+[tool.setuptools.package-data]
+mall_ops = ["**/*.json", "**/*.js", "**/*.css", "**/*.csv", "**/*.svg", "*.txt"]

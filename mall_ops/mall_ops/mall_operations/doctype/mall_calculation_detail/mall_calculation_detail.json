@@ -1,0 +1,116 @@
+{
+ "doctype": "DocType",
+ "name": "Mall Calculation Detail",
+ "module": "Mall Operations",
+ "custom": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "charge_label",
+  "period_no",
+  "from_date",
+  "to_date",
+  "days",
+  "billing_start",
+  "billing_end",
+  "rule_index",
+  "concession_index",
+  "base_unrounded",
+  "discount_unrounded",
+  "calculation_note"
+ ],
+ "fields": [
+  {
+   "fieldname": "charge_label",
+   "label": "费用名称",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "period_no",
+   "label": "对应付款期次",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "from_date",
+   "label": "本段开始日",
+   "fieldtype": "Date",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "to_date",
+   "label": "本段结束日",
+   "fieldtype": "Date",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "days",
+   "label": "本段天数",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "billing_start",
+   "label": "完整计费月开始日",
+   "fieldtype": "Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "billing_end",
+   "label": "完整计费月结束日",
+   "fieldtype": "Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rule_index",
+   "label": "合同收费规则行号",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "concession_index",
+   "label": "合同减免规则行号（0为无）",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "base_unrounded",
+   "label": "本段原额（展示8位）",
+   "fieldtype": "Currency",
+   "precision": "8",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "discount_unrounded",
+   "label": "本段减免（展示8位）",
+   "fieldtype": "Currency",
+   "precision": "8",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "calculation_note",
+   "label": "分段计算依据",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  }
+ ],
+ "permissions": [],
+ "actions": [],
+ "links": [],
+ "states": [],
+ "track_changes": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "istable": 1,
+ "editable_grid": 1
+}

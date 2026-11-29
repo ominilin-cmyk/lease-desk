@@ -1,0 +1,78 @@
+{
+ "doctype": "DocType",
+ "module": "Mall Operations",
+ "name": "Mall Monthly Charge Row",
+ "field_order": [
+  "charge_label",
+  "period_start",
+  "period_end",
+  "base_amount",
+  "discount_amount",
+  "added_tax",
+  "payable_amount",
+  "tax_basis",
+  "tax_rate"
+ ],
+ "fields": [
+  {
+   "fieldname": "charge_label",
+   "label": "费用项目",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "period_start",
+   "label": "费用期开始",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "period_end",
+   "label": "费用期结束",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "base_amount",
+   "label": "合同原额",
+   "fieldtype": "Currency",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "discount_amount",
+   "label": "减免",
+   "fieldtype": "Currency",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "added_tax",
+   "label": "另计税额",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "payable_amount",
+   "label": "应付金额",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "tax_basis",
+   "label": "税费口径",
+   "fieldtype": "Select",
+   "options": "合同金额\n含税\n未税",
+   "default": "合同金额"
+  },
+  {
+   "fieldname": "tax_rate",
+   "label": "另计税率（%）",
+   "fieldtype": "Percent"
+  }
+ ],
+ "istable": 1,
+ "editable_grid": 1
+}

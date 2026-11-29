@@ -1,0 +1,49 @@
+{
+ "doctype": "DocType",
+ "name": "Mall Lease Unit",
+ "module": "Mall Operations",
+ "custom": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "unit",
+  "leased_area",
+  "note"
+ ],
+ "fields": [
+  {
+   "fieldname": "unit",
+   "label": "铺位",
+   "fieldtype": "Link",
+   "options": "Mall Unit",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 4
+  },
+  {
+   "fieldname": "leased_area",
+   "label": "合同计租面积（㎡）",
+   "fieldtype": "Float",
+   "precision": "4",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3,
+   "description": "作为本合同快照保存；以后修改铺位参考面积不会改变本合同。"
+  },
+  {
+   "fieldname": "note",
+   "label": "面积依据／备注",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "columns": 3
+  }
+ ],
+ "permissions": [],
+ "actions": [],
+ "links": [],
+ "states": [],
+ "track_changes": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "istable": 1,
+ "editable_grid": 1
+}

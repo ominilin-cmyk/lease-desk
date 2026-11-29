@@ -1,0 +1,191 @@
+{
+ "doctype": "DocType",
+ "name": "Mall Payment Rule",
+ "module": "Mall Operations",
+ "custom": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "cycle",
+  "charge_label",
+  "payment_cycle",
+  "cycle_anchor",
+  "due_right",
+  "due_basis",
+  "due_days",
+  "due_month_offset",
+  "due_day",
+  "short_month_policy",
+  "first_due_override",
+  "first_due_terms",
+  "delivery",
+  "notice_days",
+  "delivery_time",
+  "holiday_note",
+  "preview",
+  "first_period_end",
+  "first_due_date",
+  "first_notice_date",
+  "evidence",
+  "clause_ref",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "cycle",
+   "label": "适用费用与付款周期",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "charge_label",
+   "label": "费用名称",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "每种费用一条付款规则，租金可季付、物业费可月付。"
+  },
+  {
+   "fieldname": "payment_cycle",
+   "label": "付款周期",
+   "fieldtype": "Select",
+   "options": "月付\n双月付\n季付\n半年付\n年付",
+   "default": "月付",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "cycle_anchor",
+   "label": "首个付款周期开始日",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "description": "应等于该费用最早收费日。季付表示从此日起每3个月一周期。"
+  },
+  {
+   "fieldname": "due_right",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "due_basis",
+   "label": "付款截止日算法",
+   "fieldtype": "Select",
+   "options": "期初前N天\n期末后N天\n指定月份固定日",
+   "reqd": 1
+  },
+  {
+   "fieldname": "due_days",
+   "label": "提前／延后天数N",
+   "fieldtype": "Int",
+   "depends_on": "eval:doc.due_basis !== '指定月份固定日'"
+  },
+  {
+   "fieldname": "due_month_offset",
+   "label": "相对期初月份偏移",
+   "fieldtype": "Int",
+   "depends_on": "eval:doc.due_basis === '指定月份固定日'",
+   "description": "0=期初当月，-1=前一个月，1=后一个月。"
+  },
+  {
+   "fieldname": "due_day",
+   "label": "固定交租日（1～31）",
+   "fieldtype": "Int",
+   "depends_on": "eval:doc.due_basis === '指定月份固定日'"
+  },
+  {
+   "fieldname": "short_month_policy",
+   "label": "月份没有该日时",
+   "fieldtype": "Select",
+   "options": "取当月最后一天\n报错等待确认",
+   "default": "取当月最后一天",
+   "depends_on": "eval:doc.due_basis === '指定月份固定日'"
+  },
+  {
+   "fieldname": "first_due_override",
+   "label": "首期特殊付款日期（可选）",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "first_due_terms",
+   "label": "首期特殊付款约定",
+   "fieldtype": "Small Text",
+   "description": "有约定时请按原文确定首期日期，填入上方日期栏。"
+  },
+  {
+   "fieldname": "delivery",
+   "label": "通知书时间",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "notice_days",
+   "label": "到期前几天交付",
+   "fieldtype": "Int",
+   "default": "7",
+   "reqd": 1
+  },
+  {
+   "fieldname": "delivery_time",
+   "label": "当日交付时间",
+   "fieldtype": "Time",
+   "default": "09:00:00",
+   "reqd": 1
+  },
+  {
+   "fieldname": "holiday_note",
+   "label": "节假日处理约定",
+   "fieldtype": "Small Text",
+   "description": "此阶段仅记录约定，不自动调整节假日。"
+  },
+  {
+   "fieldname": "preview",
+   "label": "保存后显示首期日期（不生成账单）",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "first_period_end",
+   "label": "首期费用截止日",
+   "fieldtype": "Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "first_due_date",
+   "label": "首期付款截止日",
+   "fieldtype": "Date",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "first_notice_date",
+   "label": "首期通知交付日",
+   "fieldtype": "Date",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "evidence",
+   "label": "合同依据",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "clause_ref",
+   "label": "条款号／页码",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "notes",
+   "label": "付款及首期特殊说明",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "permissions": [],
+ "actions": [],
+ "links": [],
+ "states": [],
+ "track_changes": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "istable": 1,
+ "editable_grid": 1
+}

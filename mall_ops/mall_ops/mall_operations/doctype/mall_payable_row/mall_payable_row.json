@@ -1,0 +1,139 @@
+{
+ "doctype": "DocType",
+ "name": "Mall Payable Row",
+ "module": "Mall Operations",
+ "custom": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "charge_label",
+  "period_no",
+  "period_start",
+  "period_end",
+  "due_date",
+  "notice_date",
+  "delivery_time",
+  "base_amount",
+  "discount_amount",
+  "added_tax",
+  "payable_amount",
+  "tax_basis",
+  "tax_rate",
+  "line_status",
+  "calculation_note"
+ ],
+ "fields": [
+  {
+   "fieldname": "charge_label",
+   "label": "费用名称",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "period_no",
+   "label": "期次",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "period_start",
+   "label": "费用开始日",
+   "fieldtype": "Date",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "period_end",
+   "label": "费用结束日",
+   "fieldtype": "Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "due_date",
+   "label": "付款截止日",
+   "fieldtype": "Date",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "notice_date",
+   "label": "计划通知日",
+   "fieldtype": "Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "delivery_time",
+   "label": "计划通知时刻",
+   "fieldtype": "Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "base_amount",
+   "label": "约定价格原额",
+   "fieldtype": "Currency",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "discount_amount",
+   "label": "减免金额",
+   "fieldtype": "Currency",
+   "precision": "2",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "added_tax",
+   "label": "另计税额",
+   "fieldtype": "Currency",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payable_amount",
+   "label": "应付金额",
+   "fieldtype": "Currency",
+   "precision": "2",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "tax_basis",
+   "label": "价格税费口径",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tax_rate",
+   "label": "另计税率（%）",
+   "fieldtype": "Percent",
+   "read_only": 1
+  },
+  {
+   "fieldname": "line_status",
+   "label": "金额状态",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "calculation_note",
+   "label": "本期计算说明",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  }
+ ],
+ "permissions": [],
+ "actions": [],
+ "links": [],
+ "states": [],
+ "track_changes": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "istable": 1,
+ "editable_grid": 1
+}

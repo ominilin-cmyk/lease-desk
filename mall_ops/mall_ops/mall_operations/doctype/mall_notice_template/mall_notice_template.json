@@ -1,0 +1,108 @@
+{
+ "doctype": "DocType",
+ "name": "Mall Notice Template",
+ "module": "Mall Operations",
+ "custom": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "template_name",
+  "version_label",
+  "template_status",
+  "template_file",
+  "display_name",
+  "published_hash"
+ ],
+ "fields": [
+  {
+   "fieldname": "template_name",
+   "label": "模板名称",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "version_label",
+   "label": "版本",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "template_status",
+   "label": "状态",
+   "fieldtype": "Select",
+   "options": "草稿\n启用\n停用",
+   "default": "草稿",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "template_file",
+   "label": "Word 模板（.docx）",
+   "fieldtype": "Attach",
+   "description": "下载已有模板，在 Word 中调整版式并保留双花括号字段和费用明细行。上传新版后选择启用并保存。"
+  },
+  {
+   "fieldname": "display_name",
+   "label": "模板及版本",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "published_hash",
+   "label": "启用时文件摘要",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "delete": 1,
+   "share": 1
+  },
+  {
+   "role": "商场合同管理员",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "delete": 1,
+   "share": 1
+  },
+  {
+   "role": "商场合同录入",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0
+  }
+ ],
+ "actions": [],
+ "links": [],
+ "states": [],
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "autoname": "MNT-.#####",
+ "title_field": "display_name",
+ "show_title_field_in_link": 1,
+ "search_fields": "template_name,version_label,display_name",
+ "allow_import": 0
+}

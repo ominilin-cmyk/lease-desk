@@ -1,0 +1,142 @@
+{
+ "doctype": "DocType",
+ "name": "Mall Notice Profile",
+ "module": "Mall Operations",
+ "custom": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "commercial_project",
+  "company",
+  "issuer_name",
+  "bank",
+  "payee_name",
+  "bank_name",
+  "bank_account",
+  "contact",
+  "contact_name",
+  "contact_phone",
+  "payment_note",
+  "help"
+ ],
+ "fields": [
+  {
+   "fieldname": "commercial_project",
+   "label": "商业项目",
+   "fieldtype": "Link",
+   "options": "Mall Commercial Project",
+   "reqd": 1,
+   "set_only_once": 1,
+   "search_index": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "所属公司",
+   "fieldtype": "Link",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "issuer_name",
+   "label": "通知书出具单位",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "bank",
+   "label": "收款信息（请核对准确后填写）",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "payee_name",
+   "label": "收款户名",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "bank_name",
+   "label": "开户银行",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "bank_account",
+   "label": "收款账号",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "contact",
+   "label": "联系人与说明",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "contact_name",
+   "label": "经办人员",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "contact_phone",
+   "label": "联系电话",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "payment_note",
+   "label": "付款说明",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "help",
+   "label": "说明",
+   "fieldtype": "HTML",
+   "options": "<p>按月生成收费通知单时，系统优先使用合同上已核对的收款资料，其次使用同项目、同公司账套的收款设置。全租期计划中的“生成 PDF 试样”可用于核对版式。</p>"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "delete": 1,
+   "share": 1
+  },
+  {
+   "role": "商场合同管理员",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "delete": 1,
+   "share": 1
+  },
+  {
+   "role": "商场合同录入",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0
+  }
+ ],
+ "actions": [],
+ "links": [],
+ "states": [],
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "autoname": "MNP-.#####",
+ "allow_import": 0,
+ "search_fields": "commercial_project,company,issuer_name",
+ "title_field": "company",
+ "show_title_field_in_link": 1
+}

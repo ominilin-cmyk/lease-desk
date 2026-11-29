@@ -1,0 +1,32 @@
+{
+  "platform_id": {
+    "description": "允许取件的平台实例 ID",
+    "type": "string",
+    "default": ""
+  },
+  "native_account": {
+    "description": "微信 Native 账户 ID（仅微信）",
+    "type": "string",
+    "default": ""
+  },
+  "private_users": {
+    "description": "私聊白名单（账户 ID，每项一个）",
+    "type": "list",
+    "default": []
+  },
+  "groups": {
+    "description": "群聊白名单（群 ID，每项一个）",
+    "type": "list",
+    "default": []
+  },
+  "commercial_project": {
+    "description": "此机器人的 ERP 商业项目名称",
+    "type": "string",
+    "default": ""
+  },
+  "erp_url": {
+    "description": "ERP 根地址，同机可用 HTTP，跨机器请用 HTTPS",
+    "type": "string",
+    "default": ""
+  }
+}

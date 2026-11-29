@@ -1,0 +1,94 @@
+x-app: &app
+  image: ${ERP_IMAGE:?Run bash install.sh first}
+  platform: linux/amd64
+  entrypoint: []
+  restart: unless-stopped
+  volumes:
+    - sites:/home/frappe/frappe-bench/sites
+  depends_on:
+    configure:
+      condition: service_completed_successfully
+
+services:
+  db:
+    image: mariadb:11.8@sha256:c4124d1afa875e47f2892edf26b482fa54f796e2f342d3717a04ca091a22a9bd
+    restart: unless-stopped
+    command: [--character-set-server=utf8mb4, --collation-server=utf8mb4_unicode_ci, --skip-character-set-client-handshake, --innodb-snapshot-isolation=OFF]
+    environment:
+      MARIADB_ROOT_PASSWORD_FILE: /run/secrets/db-password
+    secrets: [db-password]
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 10s
+
+  redis-cache:
+    image: redis:8.6-alpine@sha256:c343030a535c8c2e430e038f25cca7cfa7497a2b290f12ba2f9003bdfb3086b9
+    restart: unless-stopped
+
+  redis-queue:
+    image: redis:8.6-alpine@sha256:c343030a535c8c2e430e038f25cca7cfa7497a2b290f12ba2f9003bdfb3086b9
+    restart: unless-stopped
+    volumes:
+      - queue-data:/data
+
+  configure:
+    <<: *app
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis-cache:
+        condition: service_started
+      redis-queue:
+        condition: service_started
+    entrypoint: [bash, -ec]
+    command:
+      - |
+        ls -1 apps > sites/apps.txt
+        ln -sfn /home/frappe/frappe-bench/assets sites/assets
+        bench set-config -g db_host db
+        bench set-config -gp db_port 3306
+        bench set-config -g redis_cache redis://redis-cache:6379
+        bench set-config -g redis_queue redis://redis-queue:6379
+        bench set-config -g redis_socketio redis://redis-queue:6379
+        bench set-config -gp socketio_port 9000
+        bench set-config -g chromium_path /usr/lib/chromium/chromium-headless-shell
+
+  backend:
+    <<: *app
+    command: [start.sh]
+  websocket:
+    <<: *app
+    command: [node, apps/frappe/socketio.js]
+  queue-short:
+    <<: *app
+    command: [bench, worker, --queue, "short,default"]
+  queue-long:
+    <<: *app
+    command: [bench, worker, --queue, "long,default,short"]
+  scheduler:
+    <<: *app
+    command: [bench, schedule]
+  frontend:
+    <<: *app
+    depends_on: [backend, websocket]
+    command: [nginx-entrypoint.sh]
+    environment:
+      BACKEND: backend:8000
+      SOCKETIO: websocket:9000
+      FRAPPE_SITE_NAME_HEADER: commercial.local
+    ports:
+      - "127.0.0.1:${ERP_PORT:?Run bash install.sh first}:8080"
+
+volumes:
+  sites:
+  db-data:
+  queue-data:
+secrets:
+  db-password:
+    file: ${ERP_STATE:?Run bash install.sh first}/db-password

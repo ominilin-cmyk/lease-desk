@@ -1,0 +1,13 @@
+{
+ "doctype": "Page",
+ "module": "Mall Operations",
+ "name": "mall-project-home",
+ "page_name": "mall-project-home",
+ "title": "项目首页",
+ "standard": "Yes",
+ "roles": [
+  {"role": "System Manager"},
+  {"role": "商场合同管理员"},
+  {"role": "商场合同录入"}
+ ]
+}

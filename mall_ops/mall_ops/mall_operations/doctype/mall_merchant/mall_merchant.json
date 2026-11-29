@@ -1,0 +1,174 @@
+{
+ "doctype": "DocType",
+ "name": "Mall Merchant",
+ "module": "Mall Operations",
+ "custom": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "identity",
+  "commercial_project",
+  "merchant_name",
+  "brand_name",
+  "registration_no",
+  "identity_right",
+  "merchant_status",
+  "customer",
+  "contact_section",
+  "contact_name",
+  "phone",
+  "contact_right",
+  "email",
+  "address",
+  "more",
+  "license_file",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "identity",
+   "label": "签约主体",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "commercial_project",
+   "label": "商业项目",
+   "fieldtype": "Link",
+   "options": "Mall Commercial Project",
+   "reqd": 1,
+   "set_only_once": 1,
+   "search_index": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "merchant_name",
+   "label": "商户签约全称",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "brand_name",
+   "label": "品牌／门店名称",
+   "fieldtype": "Data",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "registration_no",
+   "label": "统一社会信用代码／登记编号",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "identity_right",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "merchant_status",
+   "label": "档案状态",
+   "fieldtype": "Select",
+   "options": "正常\n停用",
+   "default": "正常",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "customer",
+   "label": "关联ERP客户（可后补）",
+   "fieldtype": "Link",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "contact_section",
+   "label": "合同及缴费联系人",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "contact_name",
+   "label": "联系人",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "phone",
+   "label": "联系电话",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "contact_right",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "email",
+   "label": "接收邮箱",
+   "fieldtype": "Data",
+   "options": "Email"
+  },
+  {
+   "fieldname": "address",
+   "label": "联系地址",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "more",
+   "label": "附件与备注",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "license_file",
+   "label": "营业执照／主体证明",
+   "fieldtype": "Attach"
+  },
+  {
+   "fieldname": "remarks",
+   "label": "备注",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "delete": 1,
+   "share": 1
+  },
+  {
+   "role": "商场合同管理员",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0,
+   "delete": 1,
+   "share": 1
+  },
+  {
+   "role": "商场合同录入",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "export": 1,
+   "report": 1,
+   "email": 0,
+   "print": 0
+  }
+ ],
+ "actions": [],
+ "links": [],
+ "states": [],
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "autoname": "MCH-.#####",
+ "title_field": "merchant_name",
+ "show_title_field_in_link": 1,
+ "search_fields": "merchant_name,brand_name,registration_no",
+ "allow_import": 1
+}

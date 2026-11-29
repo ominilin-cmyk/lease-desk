@@ -1,0 +1,129 @@
+{
+ "doctype": "DocType",
+ "module": "Mall Operations",
+ "name": "Mall Monthly Assessment",
+ "field_order": [
+  "commercial_project",
+  "lease",
+  "billing_month",
+  "due_date",
+  "eligible_from",
+  "due_terms",
+  "evidence",
+  "rows",
+  "terms_reviewed",
+  "lease_hash",
+  "reviewed_by",
+  "reviewed_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "commercial_project",
+   "label": "商业项目",
+   "fieldtype": "Link",
+   "options": "Mall Commercial Project",
+   "reqd": 1,
+   "set_only_once": 1,
+   "search_index": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "lease",
+   "label": "合同档案",
+   "fieldtype": "Link",
+   "options": "Mall Lease",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "billing_month",
+   "label": "费用期起始月（YYYY-MM）",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "due_date",
+   "label": "到账截止日",
+   "fieldtype": "Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "due_terms",
+   "label": "按事件起算的付款期限",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "evidence",
+   "label": "当期收费、减免、签章和付款依据（原件及页码）",
+   "fieldtype": "Long Text",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rows",
+   "label": "核定明细",
+   "fieldtype": "Table",
+   "options": "Mall Monthly Charge Row",
+   "reqd": 1
+  },
+  {
+   "fieldname": "terms_reviewed",
+   "label": "已对照原件核对当期有效性、完整收费和收款资料",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "lease_hash",
+   "label": "核定时合同摘要",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reviewed_by",
+   "label": "核定人",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reviewed_at",
+   "label": "核定时间",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "eligible_from",
+   "label": "最早可送达日期",
+   "fieldtype": "Date"
+  }
+ ],
+ "autoname": "MMA-.YYYY.-.#####",
+ "is_submittable": 1,
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1
+  },
+  {
+   "role": "商场合同管理员",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1
+  },
+  {
+   "role": "商场合同录入",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "submit": 0,
+   "cancel": 0
+  }
+ ]
+}

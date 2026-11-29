@@ -1,0 +1,57 @@
+{
+ "doctype": "DocType",
+ "name": "Mall Online Model",
+ "module": "Mall Operations",
+ "engine": "InnoDB",
+ "autoname": "format:{provider} - {model_id}",
+ "field_order": [
+  "provider",
+  "model_id",
+  "api_key",
+  "enabled"
+ ],
+ "fields": [
+  {
+   "fieldname": "provider",
+   "fieldtype": "Select",
+   "label": "服务商",
+   "options": "OpenAI\nGemini\nDeepSeek",
+   "reqd": 1,
+   "in_list_view": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "model_id",
+   "fieldtype": "Data",
+   "label": "模型 ID",
+   "description": "填写服务商 API 中支持对话和 JSON 输出的具体型号。每个型号可单独添加。",
+   "reqd": 1,
+   "in_list_view": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "api_key",
+   "label": "API 密钥",
+   "fieldtype": "Password",
+   "reqd": 1
+  },
+  {
+   "fieldname": "enabled",
+   "label": "供用户选择",
+   "fieldtype": "Check",
+   "default": "1",
+   "in_list_view": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

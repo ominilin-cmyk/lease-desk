@@ -1,0 +1,134 @@
+{
+ "doctype": "DocType",
+ "name": "Mall Lease Attachment",
+ "module": "Mall Operations",
+ "custom": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "attachment_title",
+  "attachment_type",
+  "file",
+  "effective_date",
+  "first_period",
+  "last_period",
+  "confirmed_rate",
+  "notes",
+  "review_status",
+  "review_text",
+  "change_json",
+  "file_digest",
+  "review_run",
+  "reviewer",
+  "reviewed_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "attachment_title",
+   "label": "附件名称",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "attachment_type",
+   "label": "类型",
+   "fieldtype": "Select",
+   "options": "补充协议\n告知书\n确认函\n开业率达标确认\n开业率数值确认\n交付确认\n开业确认\n其他",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "file",
+   "label": "附件文件",
+   "fieldtype": "Attach",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "effective_date",
+   "label": "生效日期",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "first_period",
+   "label": "首个适用付款期开始日",
+   "fieldtype": "Date",
+   "depends_on": "eval:['开业率达标确认','开业率数值确认'].includes(doc.attachment_type)"
+  },
+  {
+   "fieldname": "last_period",
+   "label": "最后适用付款期开始日",
+   "fieldtype": "Date",
+   "description": "仅适用一期时留空。",
+   "depends_on": "eval:['开业率达标确认','开业率数值确认'].includes(doc.attachment_type)"
+  },
+  {
+   "fieldname": "confirmed_rate",
+   "label": "文件确认的开业率（%）",
+   "fieldtype": "Data",
+   "depends_on": "eval:doc.attachment_type === '开业率数值确认'"
+  },
+  {
+   "fieldname": "notes",
+   "label": "影响条款说明",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "review_status",
+   "label": "文件识别状态",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "review_text",
+   "label": "变更及逐期影响",
+   "fieldtype": "Long Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "change_json",
+   "label": "识别变更数据",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "file_digest",
+   "label": "文件摘要",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "review_run",
+   "label": "识别任务",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "reviewer",
+   "label": "核对确认人",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reviewed_at",
+   "label": "核对确认时间",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  }
+ ],
+ "permissions": [],
+ "actions": [],
+ "links": [],
+ "states": [],
+ "track_changes": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "istable": 1,
+ "editable_grid": 1
+}
