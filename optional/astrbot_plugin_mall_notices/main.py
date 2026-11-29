@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 ominilin-cmyk
+# SPDX-License-Identifier: AGPL-3.0-only
 """Retrieve an issued ERP notice only within the originating, allowlisted chat."""
 import base64
 import hashlib

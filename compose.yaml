@@ -1,3 +1,5 @@
+# Service layout and configurator commands are based on frappe/frappe_docker.
+# Copyright (c) 2017 Frappe Technologies Pvt. Ltd. See LICENSES/frappe_docker-MIT.txt.
 x-app: &app
   image: ${ERP_IMAGE:?Run bash install.sh first}
   platform: linux/amd64

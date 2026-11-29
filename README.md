@@ -1,15 +1,35 @@
-# 商铺租约与收费管理系统
+# Lease Desk
 
-在自己的电脑上管理商户、铺位和租约，按合同核对租金、物业费和减免，再给商户出具中文 PDF 收费通知单。新安装从空白项目开始。手工录入和出单只需 ERP。需要识别合同或让授权用户在聊天里领单时，再接入相应服务。
+Lease Desk is a self-hosted tool for commercial property teams, built on ERPNext and Frappe. Review rent, service charges, and concessions for each payment period, then issue a Chinese PDF payment notice on your own computer. With AstrBot configured, authorized users can retrieve the archived PDF in QQ or WeChat.
 
-| 你现在想做什么 | 从这里开始 |
+Enter leases by hand or extract terms for staff to review. Run Qwen locally with Ollama, or send contract text to a configured online AI service. Billing and PDF generation work without AI.
+
+**当前应用版本 0.4.17.1** · [下载此版本](https://github.com/ominilin-cmyk/lease-desk/releases/tag/v0.4.17.1) · [版本记录](CHANGELOG.md) · [业务应用 MIT](LICENSE) · [取件插件 AGPLv3 与第三方许可](THIRD_PARTY.md)
+
+<a id="integrations"></a>
+
+## 从一份租约到一张收费单
+
+新安装从空白项目开始。你可以按商业项目分别管理商户、铺位和租约。以一份虚构的季度付租合同为例，某商户应在同一批次支付 4 月至 6 月的租金和物业费，合同约定 4 月免租、物业费照收。
+
+1. **按合同核费。** 在项目内录入两项费用，核对免租的月份和适用项目。整个租期已核清时，提交全租期应付计划。如果只核清这一季，提交这一个批次的单期收费核定。
+2. **在本机出单。** 在按月出单页选商户，按费用期开始的 **4 月** 找到整个季度。核对减免后的租金、物业费和付款期限，生成中文 PDF。同一有效批次再打开时，拿到的是已经归档的那张单。[从建项目到出第一张单](#first-notice)
+3. **在聊天里领回原单。** 到可领取日，在授权的 QQ 或微信会话发送 `收费单 YYYY-04`（将 YYYY 换成实际年份）。从回复中复制完整单号，再发 `收费单 完整单号`，即可领回归档的 PDF。管理员需要先在 AstrBot 安装随仓提供的取件插件，绑定项目并指定允许取件的私聊或群。QQ 需要配置官方机器人，微信还需另行提供适配器和文件传输组件。[机器人接入与试领](optional/README.md#astrbot) · [取件插件源码](optional/astrbot_plugin_mall_notices/)
+
+## 合同录入可以选本地或在线模型
+
+手工录入后即可核费、出 PDF。需要从合同或补充文件提取条款时，在项目首页打开 **设置 → 个人 AI 模型设置**。识别结果供录入时参考，租期、付款周期和金额仍由运营人员对照签署原件核定。
+
+| 处理方式 | 合同文字在哪里处理 |
 | --- | --- |
-| 第一次装，用自己的资料从头开始 | [安装一个空白系统](#install) |
-| 建商户、录合同、出第一张收费单 | [从建项目到出单](#first-notice) |
-| 平时打开、关闭或备份 | [日常使用](#daily) · [做一次完整备份](#backup) |
-| 换电脑，带走已有合同和收费单 | [在新电脑恢复原来的资料](#restore) |
-| 用 AstrBot 在 QQ 或微信领收费单 | [AstrBot 配置说明](optional/README.md#astrbot) · [取件插件源码](optional/astrbot_plugin_mall_notices/) |
-| 用 AI 从合同里提取文字和条款 | [合同识别与模型设置](optional/README.md#ai) |
+| 仅本地 | 用本机的 Ollama 运行 Qwen3.5-9B，转录需要识别的扫描页并提取条款。 |
+| GPT 订阅 | 通过本机已登录的兼容 Codex 客户端，将待分析的合同文字发给订阅服务。 |
+| 仅在线 | 将待分析的合同文字发给管理员配置的 OpenAI、Gemini 或 DeepSeek 模型。需要对应服务商的 API 密钥。 |
+| 在线优先 | 先使用选定的在线模型。遇到连接超时、限流等服务不可用情况时，尝试已配置的本地 Qwen。 |
+
+订阅和在线模式遇到需要转录的扫描页时，也要准备本地模型。实例使用者自行配置所选服务。[安装 Ollama、连接订阅或在线 API](optional/README.md#ai)
+
+[安装一个空白系统](#install) · [出第一张收费单](#first-notice) · [启动或停止](#daily) · [完整备份](#backup) · [换电脑恢复](#restore) · [反馈问题或租赁场景](SECURITY.md)
 
 <a id="install"></a>
 
@@ -30,7 +50,7 @@
 
    </details>
 
-2. **下载程序。** 登录有仓库访问权限的 GitHub 账号，点绿色 **Code → Download ZIP**，然后在 Windows 解压。找到**能看到 `install.sh` 的那一层文件夹**，把它命名为 `lease-app`，放到 `C:\ERP\lease-app`。后面的命令按这个位置编写。
+2. **下载程序。** 打开[此版本的发布页](https://github.com/ominilin-cmyk/lease-desk/releases/tag/v0.4.17.1)，在 **Assets** 下点 **Source code (zip)**，然后在 Windows 解压。找到**能看到 `install.sh` 的那一层文件夹**，把它命名为 `lease-app`，放到 `C:\ERP\lease-app`。后面的命令按这个位置编写。
 3. **进入程序文件夹。** 在开始菜单打开 **Ubuntu**，输入下面这行。Windows 的 C 盘在 Ubuntu 里写作 `/mnt/c`。以后每次新开 Ubuntu 窗口，先用这行回到程序目录。
 
    ```bash
@@ -120,14 +140,6 @@
 - **哪些设置要重配？** 数据库中的业务记录、用户和已保存的配置会随备份恢复；新站使用自己的数据库连接、网址和本机凭据。机器人取件允许名单及本机模型转接设置需要重新配置。已连接外部系统的部署，切换前请复核邮件、在线模型及其他账号设置。
 
 </details>
-
-<a id="integrations"></a>
-
-## 可选：用 AstrBot 领单，用 AI 识别合同
-
-**在 QQ／微信领收费单。** 仓库附有 AstrBot 取件插件。管理员将自己的机器人绑定到一个 ERP 项目，并指定允许取件的私聊账户或群；授权会话就可以按月份查找已出具的通知单，再按单号领取 PDF。先准备自己的 AstrBot 服务和平台账户。微信还需要单独的适配器和文件传输组件。[配置 AstrBot 和白名单](optional/README.md#astrbot) · [查看插件源码](optional/astrbot_plugin_mall_notices/)
-
-**识别合同。** 在项目首页的 **设置 → 个人 AI 模型设置** 选择模式。使用本地模型需要在电脑上准备模型；使用订阅或在线接口时，先确认哪些合同内容会发给相应服务，再配置自己的账号或密钥。[查看各模式的数据去向与接入步骤](optional/README.md#ai)
 
 ## 常见问题
 
