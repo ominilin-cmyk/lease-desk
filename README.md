@@ -6,6 +6,38 @@ Enter leases by hand or extract terms for staff to review. Run Qwen locally with
 
 **当前应用版本 0.4.17.1** · [下载此版本](https://github.com/ominilin-cmyk/lease-desk/releases/tag/v0.4.17.1) · [版本记录](CHANGELOG.md) · [业务应用 MIT](LICENSE) · [取件插件 AGPLv3 与第三方许可](THIRD_PARTY.md)
 
+<a id="install-with-ai"></a>
+
+## Install with AI · 用 AI 安装
+
+Give either prompt to an AI assistant that can run commands on your computer.
+
+把下面任意一段复制给能在你电脑上执行命令的 AI 助手。[手动安装](#install) · [从备份换机](#restore)
+
+**English**
+
+```text
+Help me install Lease Desk on this computer: https://github.com/ominilin-cmyk/lease-desk
+Read the README and use the latest release. On Windows, check WSL 2, Ubuntu, Docker and Compose,
+then check for an existing Lease Desk instance and an available local port.
+For a fresh installation, run the installer and verify that the site opens.
+If I give you a backup folder, restore that complete backup directly into a new instance.
+Keep existing instances intact. Verify the restored records and PDF attachments locally.
+Give me the local URL, sign-in steps and a summary. Keep passwords and business records on this computer.
+```
+
+**中文**
+
+```text
+请帮我在这台电脑安装 Lease Desk：https://github.com/ominilin-cmyk/lease-desk
+先读 README，使用最新发布版。在 Windows 上检查 WSL 2、Ubuntu、Docker 和 Compose，
+再确认本机已有的 Lease Desk 实例和可用端口。
+首次安装请从空白系统开始，运行安装脚本，并验证本机能打开站点。
+如果我给了备份目录，就用完整备份直接恢复到新实例，保留原实例。
+恢复后在本机核对已有合同、收费单和 PDF 附件。
+最后告诉我本机访问地址、登录方法和验证结果。密码和业务资料只在本机处理。
+```
+
 <a id="integrations"></a>
 
 ## 从一份租约到一张收费单
@@ -163,12 +195,6 @@ Enter leases by hand or extract terms for staff to review. Run Qwen locally with
 每套系统需要自己的实例名称和空闲端口。例如，在一个新 Ubuntu 窗口中，分别执行 `export COMMERCIAL_INSTANCE=commercial-erp-second` 和 `export COMMERCIAL_PORT=18182`，再执行本页的安装或恢复步骤。该窗口里的管理命令会指向这套实例。以后新开终端管理第二套时，先设回相同的实例名称。默认实例可以在另一个干净的终端管理。处理有业务数据的实例前，请核对名称和访问地址。
 
 </details>
-
-## 请 AI 帮忙安装或换机
-
-可以把下面的话连同程序目录交给能操作电脑的 AI：
-
-> 请先读 README，检查 WSL、Ubuntu 和 Docker。我希望【从空白开始／从已有备份换机，请选一项】。先核对目标电脑上的实例和端口。空白安装后保留空项目列表；换机请在新实例中恢复指定的一整批备份，核对已有合同、收费单金额和 PDF 附件。完成后请告诉我访问地址、登录方法和验证结果。凭据和业务资料只在本机处理。
 
 <details>
 <summary>维护者使用的版本、发布检查和反馈说明</summary>
